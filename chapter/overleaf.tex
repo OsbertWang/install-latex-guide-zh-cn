@@ -8,9 +8,92 @@
 如国外的 \href{https://www.overleaf.com/}{Overleaf} 和国内的一些平台.
 另外还有一些科研院所自己搭建的在线 \LaTeX\ 平台也可以在一定程度上满足用户的需要.
 
+为便于比较,
+将各平台基本情况总结如表~\ref{tab:online-platforms};
+后文不再重复基本情况.
+
+\begin{table}[htbp]
+  \centering
+  \caption{在线 \LaTeX\ 平台对比} \label{tab:online-platforms}
+  \begin{tabular}{*5c}
+    \toprule
+    平台 & 免费编译时限 & 默认编译器 & 中易宋体 & 创立年份 \\
+    \midrule
+    \href{https://cn.overleaf.com}{Overleaf} &
+    \href{https://cn.overleaf.com/blog/changes-to-free-compile-timeout\#:~:text=timeout\%20limit\%20to-,10\%20seconds,-.\%20We\%20made}{10秒} &
+    \hologo{pdfLaTeX} &
+    需上传 &
+    \href{https://web.archive.org/web/20200514101933/http://scholarly-comms-product-blog.com/2014/01/18/writelatex-overleaf-launch/}{对外发布于2014年}
+    \\
+    \hline
+    \href{https://www.texpage.com/}{TeXPage} &
+    \href{https://www.texpage.com/zh/pricing/#:~:text=编译时限-,30 秒,-编译服务器}{30秒} &
+    根据主文件语言自动选择\footnotemark &
+    已预装 &
+    网站备案于2021年
+    \\
+    \href{https://www.texhub.com/}{TeXHub} &
+    \href{https://www.texhub.com/pricing#:~:text=单次编译最多 120 秒}{120秒} &
+    \hologo{pdfLaTeX}, 但会识别魔法注释\footnotemark &
+    需上传 &
+    网站备案于2025年
+    \\
+    \href{https://www.loongtex.com/}{LoongTeX} &
+    \href{https://www.loongtex.com/pricing\#:~:text=编译时限-,1分钟,-专业版}{60秒} &
+    无默认, 需手动选择 &
+    已预装 &
+    网站备案于2024年
+    \\
+    \href{https://www.keepresearch.com/}{KeepResearch} &
+    似乎不限 &
+    \hologo{XeLaTeX} &
+    已预装 &
+    网站备案于2023年
+    \\
+    \href{https://flylatex.cn/}{FlyLaTeX} &
+    180秒\footnotemark &
+    根据主文件语言自动选择\footnotemark &
+    需上传 &
+    网站备案于2024年
+    \\
+    \hline
+    高校内部平台 &
+    一般不限 &
+    \multicolumn{3}{r}{(各所高校的具体情况不尽相同)\hspace{5em}\mbox{}}
+    \\
+    \href{https://latex.cstcloud.cn/}{中国科技云} &
+    似乎不限 &
+    \hologo{pdfLaTeX} &
+    已预装 &
+    \href{https://sharelatex.cstcloud.cn/login\#:~:text=\%C2\%A9-,2021,-Powered\%20by\%20Overleaf\%7CModified}{可能创立于2021年}
+    \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\footnotetext[1]{TeXPage 团队在邮件中告知, 若主文件包含中日韩字符, 则默认为 \hologo{XeLaTeX}, 否则默认为 \hologo{pdfLaTeX}.}
+\footnotetext[2]{关于 \texttt{! TeX program} 等魔法注释, 可参考 \ref{subsec:texworks:magic-comment}~节.}
+\footnotetext[3]{不过注册后会获赠15天 VIP, 而VIP的时限是600秒.}
+\footnotetext{设置中的“自动探测编译器”选项默认开启, 具体机制不清楚, 实测类似 TeXPage.}
+
+在表~\ref{tab:online-platforms}中,
+第三列“默认编译器”是指按压缩包导入项目时,
+平台默认选择的编译器.
+编辑中文文档时,
+若默认并非 \hologo{XeLaTeX},
+则需切换设置才能编译,
+具体方法因平台而异.
+第四列“中易宋体”是指平台是否预装了中易字库的 SimSun,
+即最常见的那种宋体.
+在线平台的默认宋体一般是其它宋体,
+而某些高校的学位论文并不接受.
+此时若平台已预装中易宋体,
+则可用 C\TeX 宏集的 "fontset=windows" 选项调用;
+若未预装, 则需自行上传中易宋体才能调用,
+或者参照 \ref{subsec:overleaf:register}~节使用思源宋体.
+
 \section{Overleaf}
 
-\subsection{注册 Overleaf}
+\subsection{注册 Overleaf} \label{subsec:overleaf:register}
 
 Overleaf 是全球范围内首屈一指的在线 \LaTeX\ 编辑平台.
 它为每位用户提供了 Ubuntu 系统下的 \TeX~Live.
